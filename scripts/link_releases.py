@@ -5,7 +5,6 @@ the delivery URL ends with ``/github``. One webhook per repository, listening
 to release events only, so a push storm never floods the server.
 
     python scripts/link_releases.py \
-        --butin https://discord.com/api/webhooks/... \
         --rubin https://discord.com/api/webhooks/...
 
 Add ``--dry-run`` to see what would be sent without creating anything.

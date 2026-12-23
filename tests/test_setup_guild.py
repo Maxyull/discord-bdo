@@ -36,7 +36,7 @@ class TestNormalise:
         "raw,expected",
         [
             ("Chat FR", "chat-fr"),
-            ("  butin-bugs  ", "butin-bugs"),
+            ("  rubin-bugs  ", "rubin-bugs"),
             ("Vocal / Voice", "vocal-/-voice"),
             ("ALREADY-LOW", "already-low"),
         ],

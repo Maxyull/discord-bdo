@@ -1,5 +1,5 @@
 [Unit]
-Description=discord-bdo, robot du serveur Butin & Rubin
+Description=discord-bdo, robot du serveur Rubin
 Documentation=https://github.com/Maxyull/discord-bdo
 After=network-online.target
 Wants=network-online.target

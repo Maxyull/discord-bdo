@@ -67,10 +67,10 @@ class TestCreateIssue:
     async def test_posts_to_the_repo_issues_endpoint(self):
         session = FakeSession(FakeResponse(201, {"number": 1, "html_url": "u"}))
         await client_with(session).create_issue(
-            IssueDraft(repo="Maxyull/butin-bdo", title="t", body="b")
+            IssueDraft(repo="Maxyull/rubin-bdo", title="t", body="b")
         )
         url, payload = session.calls[0]
-        assert url == "https://api.github.com/repos/Maxyull/butin-bdo/issues"
+        assert url == "https://api.github.com/repos/Maxyull/rubin-bdo/issues"
         assert payload == {"title": "t", "body": "b"}
 
     async def test_labels_are_sent_when_present(self):

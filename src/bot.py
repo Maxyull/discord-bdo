@@ -25,6 +25,7 @@ from .profiles import ProfileStore
 from .releases import ReleaseClient, ReleaseError
 from .views import (
     ReportHandler,
+    RetiredPanel,
     SetupPanel,
     SupportPanel,
     panel_embed,
@@ -131,10 +132,12 @@ class BdoBot(discord.Client):
                 # previous run keep working after a restart.
                 self.add_view(SupportPanel(product, handler))
             self.add_view(SetupPanel(handler))
+        for slug in bp.RETIRED_SLUGS:
+            self.add_view(RetiredPanel(slug))
         if not self.status_loop.is_running():
             self.status_loop.start()
         await self.change_presence(
-            activity=discord.Game(name="Butin & Rubin · /aide")
+            activity=discord.Game(name="Rubin · /aide")
         )
         log.info("logged in as %s on %d guild(s)", self.user, len(self.guilds))
 
@@ -233,7 +236,6 @@ class BdoBot(discord.Client):
         watched = {
             channels.get(key)
             for key in (
-                bp.KEY_BUTIN_BUGS,
                 bp.KEY_RUBIN_BUGS,
                 bp.KEY_BETA_FEEDBACK,
             )
@@ -370,8 +372,8 @@ class BdoBot(discord.Client):
                 channel, panel_embed(product), view=view
             )
             # The setup card is not a beta thing: anyone reporting a bug needs
-            # one, so the panel sits next to the report buttons in both help
-            # channels rather than behind the Tester role.
+            # one, so the panel sits next to the report buttons in the help
+            # channel rather than behind the Tester role.
             setup_view = SetupPanel(handler)
             self.add_view(setup_view)
             await setup_guild._replace_bot_message(

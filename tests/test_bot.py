@@ -110,8 +110,8 @@ class TestIndexChannels:
     def test_matching_survives_discord_name_normalisation(self):
         # Discord stores "règles-rules" lowercased; the blueprint name already
         # is, but a manual rename could introduce case or spaces.
-        found = BdoBot.index_channels(FakeGuild(["Butin-Bugs"]))
-        assert bp.KEY_BUTIN_BUGS in found
+        found = BdoBot.index_channels(FakeGuild(["Rubin-Bugs"]))
+        assert bp.KEY_RUBIN_BUGS in found
 
     def test_unknown_channels_are_ignored(self):
         found = BdoBot.index_channels(FakeGuild(["un-salon-perso", "chat-fr"]))
@@ -135,3 +135,23 @@ class TestBuildHandler:
         # staff-journal would otherwise be handed to .send().
         guild = FakeGuild(["staff-journal"])
         assert bot.build_handler(guild).staff_log is None
+
+
+class TestStartup:
+    async def test_buttons_of_a_retired_tool_are_registered(self, bot, monkeypatch):
+        # The old panels are still on Discord: they only answer if the bot
+        # registers their custom ids at every start.
+        async def nothing(*args, **kwargs):
+            pass
+
+        registered = []
+        monkeypatch.setattr(BdoBot, "guilds", [])
+        monkeypatch.setattr(bot, "add_view", registered.append)
+        monkeypatch.setattr(bot, "change_presence", nothing)
+        monkeypatch.setattr(bot.status_loop, "start", lambda: None)
+
+        await bot.on_ready()
+
+        ids = {item.custom_id for view in registered for item in view.children}
+        for slug in bp.RETIRED_SLUGS:
+            assert {f"bdo:bug:{slug}", f"bdo:idea:{slug}"} <= ids

@@ -17,8 +17,27 @@ from src.profiles import (
 
 class TestCustomIds:
     def test_ids_are_namespaced_and_carry_the_slug(self):
-        assert views.bug_button_id("butin") == "bdo:bug:butin"
+        assert views.bug_button_id("rubin") == "bdo:bug:rubin"
         assert views.idea_button_id("rubin") == "bdo:idea:rubin"
+
+    async def test_buttons_of_a_retired_tool_still_answer(self):
+        # Regression: these panels are still posted on the live server. Without
+        # a registered view, clicking one shows "interaction failed".
+        panel = views.RetiredPanel("butin")
+        assert panel.is_persistent()
+        assert [b.custom_id for b in panel.children] == [
+            "bdo:bug:butin",
+            "bdo:idea:butin",
+        ]
+        for button in panel.children:
+            sent = []
+
+            class Response:
+                async def send_message(self, text, ephemeral=False):
+                    sent.append((text, ephemeral))
+
+            await button.callback(type("I", (), {"response": Response()})())
+            assert sent == [(texts.TOOL_RETIRED, True)]
 
     def test_every_product_gets_distinct_ids(self):
         ids = [views.bug_button_id(p.slug) for p in bp.PRODUCTS]
@@ -163,7 +182,7 @@ class TestReportHandler:
 
     def test_channel_for_returns_none_when_absent(self):
         handler = views.ReportHandler(channels={}, github=None)
-        assert handler.channel_for(bp.KEY_BUTIN_BUGS) is None
+        assert handler.channel_for(bp.KEY_RUBIN_BUGS) is None
 
 
 # --------------------------------------------------------------------------- #

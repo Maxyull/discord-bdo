@@ -151,7 +151,7 @@ async def run_bot(*, setup_then_exit: bool) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Discord bot for Butin and Rubin")
+    parser = argparse.ArgumentParser(description="Discord bot for Rubin")
     parser.add_argument(
         "--setup", action="store_true", help="build the server, then exit"
     )

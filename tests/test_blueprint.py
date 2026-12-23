@@ -108,15 +108,15 @@ class TestGuideForum:
         # into a second help channel.
         assert self.spec().access is bp.Access.READ_ONLY
 
-    def test_both_tools_have_a_tag(self):
+    def test_every_product_has_a_tag(self):
         tags = self.spec().tags
-        assert any("Butin" in tag for tag in tags)
-        assert any("Rubin" in tag for tag in tags)
+        for product in bp.PRODUCTS:
+            assert any(product.label in tag for tag in tags)
 
-    def test_the_product_tags_come_first(self):
+    def test_the_product_tag_comes_first(self):
         # They are the filter people reach for, and Discord shows tags in order.
         tags = self.spec().tags
-        assert "Butin" in tags[0] and "Rubin" in tags[1]
+        assert "Rubin" in tags[0]
 
     def test_it_sits_in_the_info_category_not_under_one_product(self):
         category = next(
@@ -126,9 +126,19 @@ class TestGuideForum:
 
 
 def test_product_lookup():
-    assert bp.product("butin").label == "Butin"
+    assert bp.product("rubin").label == "Rubin"
     with pytest.raises(KeyError):
         bp.product("nope")
+
+
+def test_a_retired_tool_is_gone_from_the_plan():
+    # Its channels stay on Discord (nothing is ever deleted), but the plan must
+    # neither recreate them nor offer the tool again.
+    names = [cat.name for cat in bp.CATEGORIES]
+    names += [ch.name for _, ch in bp.all_channel_specs()]
+    for slug in bp.RETIRED_SLUGS:
+        assert slug not in bp.PRODUCTS_BY_SLUG
+        assert not [name for name in names if slug in name.lower()]
 
 
 def test_requires_community_is_true_because_forums_exist():

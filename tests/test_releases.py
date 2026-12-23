@@ -42,7 +42,7 @@ class FakeSession:
 
 PAYLOAD = {
     "tag_name": "v0.4.0",
-    "html_url": "https://github.com/Maxyull/butin-bdo/releases/tag/v0.4.0",
+    "html_url": "https://github.com/Maxyull/rubin-bdo/releases/tag/v0.4.0",
     "published_at": "2026-08-06T12:13:36Z",
 }
 
@@ -61,7 +61,7 @@ def client(session, now=None):
 class TestLatest:
     async def test_reads_the_tag_and_url(self):
         c = client(FakeSession(FakeResponse(200, PAYLOAD)))
-        release = await c.latest("Maxyull/butin-bdo")
+        release = await c.latest("Maxyull/rubin-bdo")
         assert release.tag == "v0.4.0"
         assert release.url.endswith("v0.4.0")
 
@@ -94,8 +94,8 @@ class TestLatest:
 
     async def test_a_missing_url_falls_back_to_the_releases_page(self):
         c = client(FakeSession(FakeResponse(200, {"tag_name": "v1"})))
-        release = await c.latest("Maxyull/butin-bdo")
-        assert "Maxyull/butin-bdo" in release.url
+        release = await c.latest("Maxyull/rubin-bdo")
+        assert "Maxyull/rubin-bdo" in release.url
 
 
 class TestCache:

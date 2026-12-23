@@ -443,6 +443,27 @@ class SupportPanel(discord.ui.View):
         await interaction.response.send_modal(IdeaModal(self.product, self.handler))
 
 
+class RetiredPanel(discord.ui.View):
+    """Answers the buttons of a tool that is no longer supported.
+
+    Never posted. It is only registered, so that a panel left on Discord by an
+    earlier version explains itself instead of failing with "interaction failed".
+    """
+
+    def __init__(self, slug: str) -> None:
+        super().__init__(timeout=None)
+        for label, custom_id in (
+            (texts.BTN_BUG, bug_button_id(slug)),
+            (texts.BTN_IDEA, idea_button_id(slug)),
+        ):
+            button = discord.ui.Button(label=label, custom_id=custom_id)
+            button.callback = self._on_click
+            self.add_item(button)
+
+    async def _on_click(self, interaction: discord.Interaction) -> None:
+        await interaction.response.send_message(texts.TOOL_RETIRED, ephemeral=True)
+
+
 # --------------------------------------------------------------------------- #
 # The setup card: screen form + machine form
 # --------------------------------------------------------------------------- #
