@@ -41,7 +41,7 @@ class RoleSpec:
 ROLES: tuple[RoleSpec, ...] = (
     RoleSpec(
         name=ROLE_DEV,
-        colour=0xE8A33D,  # amber, matches the Butin accent
+        colour=0xE8A33D,  # amber
         hoist=True,
         mentionable=True,
         permissions=("administrator",),
@@ -139,10 +139,6 @@ KEY_RULES = "rules"
 KEY_WELCOME = "welcome"
 KEY_GUIDES = "guides"
 KEY_STATUS = "status"
-KEY_BUTIN_HELP = "butin_help"
-KEY_BUTIN_BUGS = "butin_bugs"
-KEY_BUTIN_IDEAS = "butin_ideas"
-KEY_BUTIN_RELEASES = "butin_releases"
 KEY_RUBIN_HELP = "rubin_help"
 KEY_RUBIN_BUGS = "rubin_bugs"
 KEY_RUBIN_IDEAS = "rubin_ideas"
@@ -158,11 +154,9 @@ BUG_TAGS = ("Nouveau / New", "Confirmé / Confirmed", "Corrigé / Fixed", "Rejet
 IDEA_TAGS = ("Nouveau / New", "Retenu / Planned", "Fait / Shipped", "Rejeté / Declined")
 BETA_TAGS = ("Nouveau / New", "Lu / Seen", "Traité / Handled")
 
-#: One shared guide forum for both tools, so the tags carry the sorting rather
-#: than two half-empty channels. Product tags come first: they are the filter
-#: people reach for.
+#: One guide forum, sorted by tags. The product tag comes first: it is the
+#: filter people reach for.
 GUIDE_TAGS = (
-    "🪙 Butin",
     "⏱️ Rubin",
     "Installation",
     "Calibrage / Setup",
@@ -195,16 +189,16 @@ CATEGORIES: tuple[CategorySpec, ...] = (
                 name="annonces-announcements",
                 key=KEY_ANNOUNCEMENTS,
                 access=Access.READ_ONLY,
-                topic="Nouveautés des deux logiciels / News about both tools",
+                topic="Nouveautés de Rubin / Rubin news",
             ),
             ChannelSpec(
                 name="état-status",
                 key=KEY_STATUS,
                 access=Access.READ_ONLY,
                 topic=(
-                    "Vert, jaune ou rouge : l'état des services dont les deux "
-                    "logiciels dépendent, vérifié automatiquement. / Green, amber "
-                    "or red: the services both tools rely on, checked automatically."
+                    "Vert, jaune ou rouge : l'état des services dont Rubin "
+                    "dépend, vérifié automatiquement. / Green, amber "
+                    "or red: the services Rubin relies on, checked automatically."
                 ),
             ),
             ChannelSpec(
@@ -214,9 +208,9 @@ CATEGORIES: tuple[CategorySpec, ...] = (
                 access=Access.READ_ONLY,
                 tags=GUIDE_TAGS,
                 topic=(
-                    "Un fil par guide, pour les deux logiciels. Filtrez par étiquette. "
+                    "Un fil par guide. Filtrez par étiquette. "
                     "Seule l'équipe ouvre un fil, tout le monde peut y poser une "
-                    "question. / One thread per guide, for both tools. Filter by tag; "
+                    "question. / One thread per guide. Filter by tag; "
                     "the team opens threads, anyone can ask inside one."
                 ),
             ),
@@ -239,39 +233,6 @@ CATEGORIES: tuple[CategorySpec, ...] = (
             ChannelSpec(
                 name="captures-screenshots",
                 topic="Vos drops, vos sessions, vos records / Your drops, sessions and records",
-            ),
-        ),
-    ),
-    CategorySpec(
-        name="🪙 Butin",
-        channels=(
-            ChannelSpec(
-                name="butin-aide-help",
-                key=KEY_BUTIN_HELP,
-                topic="Installation, calibrage, questions sur le suivi de butin / Butin support",
-            ),
-            ChannelSpec(
-                name="butin-bugs",
-                kind=ChannelKind.FORUM,
-                key=KEY_BUTIN_BUGS,
-                tags=BUG_TAGS + (TAG_HAS_SCREENSHOT,),
-                topic=(
-                    "Un fil par bug. Utilisez le bouton dans #butin-aide-help pour "
-                    "que la version et le système soient remplis automatiquement."
-                ),
-            ),
-            ChannelSpec(
-                name="butin-suggestions",
-                kind=ChannelKind.FORUM,
-                key=KEY_BUTIN_IDEAS,
-                tags=IDEA_TAGS,
-                topic="Un fil par suggestion. Votez avec 👍. / One thread per suggestion, vote with 👍.",
-            ),
-            ChannelSpec(
-                name="butin-versions-releases",
-                key=KEY_BUTIN_RELEASES,
-                access=Access.READ_ONLY,
-                topic="Publications automatiques depuis GitHub / Automatic GitHub releases",
             ),
         ),
     ),
@@ -363,7 +324,7 @@ CATEGORIES: tuple[CategorySpec, ...] = (
 
 @dataclass(frozen=True)
 class ProductSpec:
-    """One of the two tools the server is built around."""
+    """A tool the server supports."""
 
     #: Stable identifier used in button custom_ids. Never change it once the
     #: buttons are live: existing messages would stop responding.
@@ -382,18 +343,6 @@ class ProductSpec:
 
 PRODUCTS: tuple[ProductSpec, ...] = (
     ProductSpec(
-        slug="butin",
-        label="Butin",
-        emoji="🪙",
-        colour=0xE8A33D,
-        repo="Maxyull/butin-bdo",
-        help_channel_key=KEY_BUTIN_HELP,
-        bug_channel_key=KEY_BUTIN_BUGS,
-        idea_channel_key=KEY_BUTIN_IDEAS,
-        release_channel_key=KEY_BUTIN_RELEASES,
-        platform_hint="Windows 10 / Windows 11",
-    ),
-    ProductSpec(
         slug="rubin",
         label="Rubin",
         emoji="⏱️",
@@ -406,6 +355,11 @@ PRODUCTS: tuple[ProductSpec, ...] = (
         platform_hint="Windows 10 / Windows 11",
     ),
 )
+
+#: Tools the server used to support. The setup pass never deletes a channel, so
+#: their button panels may still be on Discord: the bot keeps answering those
+#: buttons, with an explanation instead of a form.
+RETIRED_SLUGS: tuple[str, ...] = ("butin",)
 
 PRODUCTS_BY_SLUG: dict[str, ProductSpec] = {p.slug: p for p in PRODUCTS}
 

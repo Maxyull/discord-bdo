@@ -31,32 +31,26 @@ class TestContent:
         assert guide.tags
         assert set(guide.tags) <= set(bp.GUIDE_TAGS)
 
-    def test_both_tools_have_an_install_guide(self):
+    def test_the_tool_has_an_install_guide(self):
         installs = [g for g in guides.GUIDES if guides.TAG_INSTALL in g.tags]
         tags = {tag for g in installs for tag in g.tags}
-        assert guides.TAG_BUTIN in tags
         assert guides.TAG_RUBIN in tags
 
-    def test_there_is_a_troubleshooting_guide(self):
-        assert any(guides.TAG_TROUBLE in g.tags for g in guides.GUIDES)
+    def test_no_guide_mentions_a_retired_tool(self):
+        text = " ".join(g.title + g.body for g in guides.GUIDES).lower()
+        for slug in bp.RETIRED_SLUGS:
+            assert slug not in text
 
-    def test_links_point_at_the_real_repositories(self):
+    def test_links_point_at_the_real_repository(self):
         text = " ".join(g.body for g in guides.GUIDES)
-        assert "github.com/Maxyull/butin-bdo" in text
         assert "github.com/Maxyull/rubin-bdo" in text
 
     def test_no_guide_invents_a_download_page(self):
-        # Anything that looks like a release link must be one of the two repos.
+        # Anything that looks like a release link must be the product's repo.
         for guide in guides.GUIDES:
             for line in guide.body.splitlines():
                 if "releases" in line:
-                    assert "Maxyull/butin-bdo" in line or "Maxyull/rubin-bdo" in line
-
-    def test_the_calibration_guide_warns_about_scale_changes(self):
-        # The single most common cause of "it stopped counting", and the whole
-        # reason the setup card asks for both scales.
-        trouble = next(g for g in guides.GUIDES if guides.TAG_TROUBLE in g.tags)
-        assert "échelle" in trouble.body.lower()
+                    assert "Maxyull/rubin-bdo" in line
 
 
 # --------------------------------------------------------------------------- #

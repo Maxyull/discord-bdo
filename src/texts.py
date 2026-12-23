@@ -10,22 +10,20 @@ WELCOME_TITLE = "Bienvenue / Welcome"
 
 WELCOME_BODY = """\
 **🇫🇷 Français**
-Ce serveur est celui de deux outils gratuits pour Black Desert Online, sur PC :
+Ce serveur est celui d'un outil gratuit pour Black Desert Online, sur PC :
 
-> 🪙 **Butin** — le suivi de butin. Il lit le journal de jeu et compte vos drops en direct, avec les prix et le net après taxe.
 > ⏱️ **Rubin** — le chronomètre de quêtes. Il lit le bandeau de quête et mesure le temps que vous mettez.
 
-Ici on parle des deux, on remonte les bugs, on propose des idées, et on partage ses sessions.
-**Avant de poser une question, passez par les guides** : installation, calibrage et dépannage y sont, un fil par sujet, filtrable par logiciel.
+Ici on en parle, on remonte les bugs, on propose des idées, et on partage ses sessions.
+**Avant de poser une question, passez par les guides** : un fil par sujet, filtrable par étiquette.
 **Écrivez dans la langue qui vous arrange**, français ou anglais : le salon de discussion est commun.
 
 **🇬🇧 English**
-This is the server of two free tools for Black Desert Online, on PC:
+This is the server of a free tool for Black Desert Online, on PC:
 
-> 🪙 **Butin** — the loot tracker. It reads the game log and counts your drops live, with prices and post-tax value. Its interface is in French.
 > ⏱️ **Rubin** — the quest timer. It reads the quest banner and times your runs. French first, English later.
 
-Bug reports and ideas are welcome. **Check the guides first**: install, calibration and troubleshooting live there, one thread per topic, filterable by tool.
+Bug reports and ideas are welcome. **Check the guides first**: one thread per topic, filterable by tag.
 **Write in whichever language suits you**, French or English: there is one shared chat channel, not one per language.
 """
 
@@ -46,7 +44,7 @@ RULES_BODY = """\
 4. One topic per thread in the bug and idea channels. Search before opening a duplicate.
 5. French and English are welcome everywhere, the chat channel included.
 
-*Les deux outils lisent l'écran, ils ne touchent jamais au jeu ni à sa mémoire. / Both tools read the screen only, they never touch the game or its memory.*
+*Rubin lit l'écran, il ne touche jamais au jeu ni à sa mémoire. / Rubin reads the screen only, it never touches the game or its memory.*
 """
 
 # --------------------------------------------------------------------------- #
@@ -180,11 +178,11 @@ Discord thread: {thread_url}
 
 SETUP_PANEL_TITLE = "🖥️ Ma configuration / My setup"
 
-SETUP_PANEL_BODY = """**🇫🇷** Butin et Rubin **lisent votre écran**. Le même exécutable ne se comporte pas pareil en 1920x1080 à 100 % et en 2560x1440 à 150 %, ni en plein écran et en fenêtré. L'échelle de l'interface du jeu compte autant : elle change la taille du texte à lire.
+SETUP_PANEL_BODY = """**🇫🇷** Rubin **lit votre écran**. Le même exécutable ne se comporte pas pareil en 1920x1080 à 100 % et en 2560x1440 à 150 %, ni en plein écran et en fenêtré. L'échelle de l'interface du jeu compte autant : elle change la taille du texte à lire.
 
 Remplissez cette fiche **une seule fois**. Elle sera jointe automatiquement à tous vos rapports de bug, et vous n'aurez plus jamais à redonner ces informations.
 
-**🇬🇧** Butin and Rubin **read your screen**. The same build behaves differently at 1920x1080 100% and at 2560x1440 150%, and differently again in fullscreen versus borderless. The game's own interface scale matters just as much: it changes the size of the text being read.
+**🇬🇧** Rubin **reads your screen**. The same build behaves differently at 1920x1080 100% and at 2560x1440 150%, and differently again in fullscreen versus borderless. The game's own interface scale matters just as much: it changes the size of the text being read.
 
 Fill this in **once**: it gets attached to every bug report you send afterwards.
 """
@@ -241,13 +239,18 @@ SETUP_MISSING_IN_REPORT = (
 
 SCREENSHOT_ASK = """\
 **🇫🇷** Ajoutez une **capture d'écran** dans ce fil, elle vaut dix lignes de description.
-Glissez l'image ici, ou `Impr. écran` puis `Ctrl+V`. Pour Butin, cadrez la **fenêtre du jeu entière**, pas seulement le compteur : le calibrage dépend de ce qu'il y a autour.
+Glissez l'image ici, ou `Impr. écran` puis `Ctrl+V`. Cadrez la **fenêtre du jeu entière**, pas seulement le bandeau de quête.
 Une vidéo courte marche aussi si le problème bouge.
 
 **🇬🇧** Drop a **screenshot** in this thread, it is worth ten lines of text.
-Drag the image here, or `PrtScn` then `Ctrl+V`. For Butin, frame the **whole game window**, not just the counter: calibration depends on the surroundings.
+Drag the image here, or `PrtScn` then `Ctrl+V`. Frame the **whole game window**, not just the quest banner.
 A short video works too if the problem moves.
 """
+
+TOOL_RETIRED = (
+    "🗄️ Butin est archivé, il n'est plus suivi : les rapports et les idées ne sont plus pris."
+    " / Butin is archived and no longer supported: reports and ideas are closed."
+)
 
 SCREENSHOT_THANKS = (
     "📎 Capture bien reçue, merci. / Screenshot received, thank you."
@@ -282,12 +285,12 @@ VERSION_FOOTER = (
 WELCOME_MEMBER = """\
 Bienvenue {mention} 👋
 
-Deux outils gratuits pour Black Desert, sur PC : 🪙 **Butin** compte votre butin en direct, ⏱️ **Rubin** chronomètre vos quêtes.
+Un outil gratuit pour Black Desert, sur PC : ⏱️ **Rubin** chronomètre vos quêtes.
 
-**Pour démarrer** : les guides d'installation et de calibrage sont dans {guides}.
+**Pour démarrer** : le guide d'installation est dans {guides}.
 **Un bug ?** Remplissez d'abord votre fiche de configuration dans un salon d'aide : elle sera jointe à tous vos rapports, et sans elle un souci de lecture d'écran est indevinable.
 
-*Welcome! Both tools are French-first but English is welcome here. Install guides are in {guides}.*
+*Welcome! Rubin is French-first but English is welcome here. The install guide is in {guides}.*
 """
 
 # --------------------------------------------------------------------------- #

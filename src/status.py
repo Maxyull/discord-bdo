@@ -2,8 +2,8 @@
 
 Everything a member cares about is "can I download it" and "does the sync
 work". So the probes point at what actually breaks the experience, not at
-machines: the Rubin API's own health endpoint, the two download endpoints, and
-the third-party references both tools read from.
+machines: the Rubin API's own health endpoint, its download endpoint, and
+the third-party reference it reads from.
 
 The HTTP layer is injected, so the whole module is testable without network
 access and a probe failure can never take the bot down.
@@ -75,13 +75,6 @@ PROBES: tuple[Probe, ...] = (
         impact="Rubin ne peut plus envoyer ses temps / Rubin cannot sync your runs",
     ),
     Probe(
-        key="butin_download",
-        label="Téléchargement Butin / Butin download",
-        url="https://api.github.com/repos/Maxyull/butin-bdo/releases/latest",
-        github_auth=True,
-        impact="Impossible de télécharger Butin / Butin cannot be downloaded",
-    ),
-    Probe(
         key="rubin_download",
         label="Téléchargement Rubin / Rubin download",
         url="https://api.github.com/repos/Maxyull/rubin-bdo/releases/latest",
@@ -94,13 +87,6 @@ PROBES: tuple[Probe, ...] = (
         url="https://bdocodex.com/",
         expect=(200, 301, 302),
         impact="Les noms d'objets et de quêtes ne se mettent plus à jour / Item and quest names stop updating",
-    ),
-    Probe(
-        key="veliainn",
-        label="Prix Veliainn / Veliainn prices",
-        url="https://veliainn.com/",
-        expect=(200, 301, 302),
-        impact="Les prix de Butin peuvent dater / Butin prices may be stale",
     ),
     Probe(
         key="site",

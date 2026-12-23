@@ -234,9 +234,9 @@ class TestProbeDeclarations:
         for probe in status.PROBES:
             assert probe.url.startswith("https://"), probe.key
 
-    def test_both_tools_have_a_download_probe(self):
+    def test_the_download_probe_covers_only_the_live_tool(self):
         urls = " ".join(p.url for p in status.PROBES)
-        assert "butin-bdo/releases/latest" in urls
+        assert "butin-bdo" not in urls
         assert "rubin-bdo/releases/latest" in urls
 
     def test_the_rubin_api_probe_checks_the_body_not_just_the_code(self):

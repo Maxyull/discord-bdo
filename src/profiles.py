@@ -1,6 +1,6 @@
 """Persistent setup cards, one per Discord member.
 
-Butin and Rubin both read the screen. A bug report is nearly useless without
+Rubin reads the screen. A bug report is nearly useless without
 the resolution, the Windows display scaling, the game's own interface scale
 and its display mode: the same build behaves differently at 1920x1080 100% and
 at 2560x1440 150%. Asking once and reusing it on every later report is the
